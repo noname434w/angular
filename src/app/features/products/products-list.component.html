@@ -1,0 +1,57 @@
+<div class="head">
+  <div>
+    <h2>Каталог товарів</h2>
+    <p class="muted">Знайдено: {{ filteredProducts().length }}</p>
+  </div>
+  <a class="btn primary" routerLink="/products/new">Додати товар</a>
+</div>
+
+<div class="chips" role="group" aria-label="Фільтр за категорією">
+  <button type="button" class="chip" [class.on]="selectedCategory() === ''" (click)="onCategoryChange('')">Усі</button>
+  @for (c of categories(); track c) {
+    <button type="button" class="chip" [class.on]="selectedCategory() === c" (click)="onCategoryChange(c)">{{ c }}</button>
+  }
+</div>
+
+@if (loading()) {
+  <p class="muted">Завантаження…</p>
+}
+@if (error()) {
+  <p class="alert" role="alert">{{ error() }}</p>
+}
+
+@if (!loading() && !error()) {
+  <div class="grid">
+    @for (p of pagedProducts(); track p.id) {
+      <article class="card product-card">
+        <div class="top">
+          <span class="badge tag">{{ p.category }}</span>
+          <span class="badge" [class]="'badge ' + status(p).tone">{{ status(p).label }}</span>
+        </div>
+        <h3><a [routerLink]="['/products', p.id]">{{ p.title }}</a></h3>
+        <div class="price">{{ p.price | number }} ₴</div>
+        <div class="actions">
+          <a class="btn small" [routerLink]="['/products', p.id, 'edit']">Редагувати</a>
+          <button class="btn small danger" type="button" (click)="remove(p)">Видалити</button>
+        </div>
+      </article>
+    } @empty {
+      <p class="muted empty">У цій категорії ще немає товарів.</p>
+    }
+  </div>
+
+  <div class="pager">
+    <button class="btn" type="button" (click)="goTo(currentPage() - 1)" [disabled]="currentPage() === 1">Назад</button>
+    <span class="muted">Сторінка {{ currentPage() }} з {{ totalPages() }}</span>
+    <button class="btn" type="button" (click)="goTo(currentPage() + 1)" [disabled]="currentPage() === totalPages()">Вперед</button>
+  </div>
+}
+
+<!-- Відкладене завантаження «важкого» віджета, коли він з'явиться у в'юпорті -->
+<div class="defer-zone">
+  @defer (on viewport) {
+    <app-product-stats [products]="products()" />
+  } @placeholder {
+    <p class="muted">Loading stats…</p>
+  }
+</div>

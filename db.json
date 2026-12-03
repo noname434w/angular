@@ -1,0 +1,95 @@
+{
+  "products": [
+    {
+      "title": "Keyboard",
+      "price": 1200,
+      "category": "Peripherals",
+      "stock": 5,
+      "id": 1
+    },
+    {
+      "id": 2,
+      "title": "Mouse",
+      "price": 800,
+      "category": "Peripherals",
+      "stock": 12
+    },
+    {
+      "id": 3,
+      "title": "Monitor 27\"",
+      "price": 9500,
+      "category": "Displays",
+      "stock": 7
+    },
+    {
+      "id": 4,
+      "title": "Webcam HD",
+      "price": 1500,
+      "category": "Peripherals",
+      "stock": 20
+    },
+    {
+      "id": 5,
+      "title": "USB-C Hub",
+      "price": 950,
+      "category": "Accessories",
+      "stock": 30
+    },
+    {
+      "id": 6,
+      "title": "Laptop Stand",
+      "price": 700,
+      "category": "Accessories",
+      "stock": 15
+    },
+    {
+      "id": 7,
+      "title": "Gaming Headset",
+      "price": 2300,
+      "category": "Audio",
+      "stock": 9
+    },
+    {
+      "id": 8,
+      "title": "Bluetooth Speaker",
+      "price": 1800,
+      "category": "Audio",
+      "stock": 0
+    },
+    {
+      "id": 9,
+      "title": "Portable SSD 1TB",
+      "price": 3900,
+      "category": "Storage",
+      "stock": 11
+    },
+    {
+      "id": 10,
+      "title": "microSD 128GB",
+      "price": 600,
+      "category": "Storage",
+      "stock": 45
+    },
+    {
+      "id": 11,
+      "title": "Ultrawide Monitor 34\"",
+      "price": 16500,
+      "category": "Displays",
+      "stock": 3
+    },
+    {
+      "id": 12,
+      "title": "Mechanical Keyboard",
+      "price": 2900,
+      "category": "Peripherals",
+      "stock": 8
+    },
+    {
+      "title": "Laptop lenovo",
+      "price": 40000,
+      "category": "Laptop",
+      "stock": 5,
+      "id": 13
+    }
+  ]
+}
